@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, DOCUMENT, HostListener, Inject, OnInit } from '@angular/core';
+import { Component, DOCUMENT, HostListener, Inject, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { map, Observable, switchMap, tap } from 'rxjs';
 
 import { FileService, FolderContents, FolderFile } from './file.service';
@@ -36,6 +36,7 @@ export const getImageSize = (documentElement: HTMLElement, window: Window) => {
         RouterLinkDirective,
     ],
     templateUrl: './app.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
     styleUrl: './app.component.scss'
 })
 export class AppComponent implements OnInit {

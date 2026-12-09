@@ -1,5 +1,5 @@
 import { By } from '@angular/platform-browser';
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLinkDirective } from './router-link.directive';
 import { TestBed } from '@angular/core/testing';
 
@@ -8,6 +8,7 @@ import { RouterService } from './router.service';
 
 @Component({
     imports: [RouterLinkDirective],
+    changeDetection: ChangeDetectionStrategy.Eager,
     template: `<a routerLink="/2024/">2024<a>`
 })
 class RouterLinkTestComponent { }
