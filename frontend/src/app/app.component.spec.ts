@@ -5,8 +5,8 @@ import { provideHttpClient } from '@angular/common/http';
 
 import { AppComponent, getImageSize } from './app.component';
 import { FolderContents } from './file.service';
-import { ReplaySubject } from 'rxjs';
 import { RouterService } from './router.service';
+import { RouterMock } from './router.service.mock';
 
 
 const HOME_CONTENTS: FolderContents = {
@@ -50,19 +50,6 @@ const FOLDER_CONTENTS: FolderContents = {
     folders: [],
     name: '2024'
 };
-
-export class RouterMock {
-    path$ = new ReplaySubject();
-    pathPrefix = '';
-
-    constructor() {
-        this.path$.next('/');
-    }
-
-    go(path: string) {
-        this.path$.next(path);
-    }
-}
 
 describe('AppComponent', () => {
     let component: AppComponent;
@@ -109,8 +96,8 @@ describe('AppComponent', () => {
         });
 
         it('should display home', () => {
-            expect(component.showInformation).toBeFalse();
-            expect(component.showThumbnails).toBeTrue();
+            expect(component.showInformation).toBe(false);
+            expect(component.showThumbnails).toBe(true);
 
             // Keypress does nothing.
             component.handleKeypress(new KeyboardEvent('keydown', { key: 'ArrowLeft' }));
@@ -157,10 +144,10 @@ describe('AppComponent', () => {
             // Toggle information.
             component.toggleInformation();
             fixture.detectChanges();
-            expect(component.showInformation).toBeTrue();
+            expect(component.showInformation).toBe(true);
             component.toggleInformation();
             fixture.detectChanges();
-            expect(component.showInformation).toBeFalse();
+            expect(component.showInformation).toBe(false);
 
             // Show previous.
             component.showPrevious();
@@ -176,14 +163,23 @@ describe('AppComponent', () => {
         it('should toggle fullscreen', () => {
             let fullscreenElement: HTMLElement | null = null;
 
-            spyOnProperty(document, 'fullscreenElement', 'get').and.callFake(() => fullscreenElement);
-            spyOn(document, 'exitFullscreen').and.callFake(() => {
-                fullscreenElement = null;
-                return Promise.resolve(void 0);
+            // jsdom does not implement the Fullscreen API.
+            Object.defineProperties(document, {
+                fullscreenElement: { configurable: true, get: () => fullscreenElement },
+                exitFullscreen: {
+                    configurable: true,
+                    value: () => {
+                        fullscreenElement = null;
+                        return Promise.resolve();
+                    },
+                },
             });
-            spyOn(document.documentElement, 'requestFullscreen').and.callFake(() => {
-                fullscreenElement = document.documentElement;
-                return Promise.resolve(void 0);
+            Object.defineProperty(document.documentElement, 'requestFullscreen', {
+                configurable: true,
+                value: () => {
+                    fullscreenElement = document.documentElement;
+                    return Promise.resolve();
+                },
             });
 
             // Enter fullscreen.
