@@ -3,7 +3,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLinkDirective } from './router-link.directive';
 import { TestBed } from '@angular/core/testing';
 
-import { RouterMock } from './app.component.spec';
+import { RouterMock } from './router.service.mock';
 import { RouterService } from './router.service';
 
 @Component({
@@ -28,7 +28,7 @@ describe('RouterLinkDirective', () => {
         }).compileComponents();
 
         router = TestBed.inject(RouterService);
-        spyOn(router, 'go');
+        vi.spyOn(router, 'go').mockReturnValue(undefined);
     });
 
     it('should work without path prefix', () => {
@@ -37,7 +37,7 @@ describe('RouterLinkDirective', () => {
         expect(link.pathname).toBe('/2024/');
 
         link.click();
-        expect(router.go).toHaveBeenCalledOnceWith('/2024/');
+        expect(router.go).toHaveBeenCalledExactlyOnceWith('/2024/');
     });
 
     it('should work with path prefix', () => {
@@ -48,7 +48,7 @@ describe('RouterLinkDirective', () => {
         expect(link.pathname).toBe('/someprefix/2024/');
 
         link.click();
-        expect(router.go).toHaveBeenCalledOnceWith('/2024/');
+        expect(router.go).toHaveBeenCalledExactlyOnceWith('/2024/');
     });
 
 });

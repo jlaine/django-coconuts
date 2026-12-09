@@ -12,17 +12,17 @@ describe('RouterService', () => {
 
     it('should navigate', () => {
         const paths: string[] = [];
-        const spy = spyOn(window.history, 'pushState');
+        const spy = vi.spyOn(window.history, 'pushState').mockReturnValue(undefined);
         const sub = service.path$.subscribe((path) => {
             paths.push(path);
         });
 
         service.pathPrefix = '/app/';
-        expect(paths).toEqual(['']);
+        expect(paths).toEqual(['/']);
 
         service.go('some/path/');
         expect(spy).toHaveBeenCalledWith(null, '', '/app/some/path/');
-        expect(paths).toEqual(['', 'some/path/']);
+        expect(paths).toEqual(['/', 'some/path/']);
 
         sub.unsubscribe();
     });

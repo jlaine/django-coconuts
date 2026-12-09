@@ -47,7 +47,7 @@ jobs:
       run: |
         cd frontend
         npm install
-        npm test -- --browsers=ChromeHeadless --code-coverage --watch=false
+        npm test -- --coverage --watch=false
     - uses: codecov/codecov-action@v4
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
